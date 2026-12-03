@@ -2,7 +2,7 @@
 
 Upload your files and ask questions about them. Every answer lists where it came from: the page, the sheet and rows, or the slide.
 
-**Try it:** https://ask-your-db.streamlit.app
+[![Open in Streamlit](https://img.shields.io/badge/Open_in_Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ask-your-db.streamlit.app/)
 
 ## What it reads
 
