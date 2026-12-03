@@ -5,8 +5,8 @@ search.py found, and is told to answer from those passages only. That's what kee
 making things up, and why every answer can list its sources. The AI never sees the rest of
 your files, only these few passages.
 
-Gemini, Mistral and Groq all accept the same OpenAI-style request, so one function talks to
-all three. This is the only step that sends anything over the internet."""
+Gemini, Mistral, Groq and the Hugging Face router all accept the same OpenAI-style request, so
+one function talks to all four. This is the only step that sends anything over the internet."""
 
 import requests
 
@@ -24,6 +24,10 @@ SERVICES = {
     "Groq": {"models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"], "passages": 5,
              "key_url": "https://console.groq.com/keys",
              "url": "https://api.groq.com/openai/v1/chat/completions"},
+    # Amazon's Ergo, an open-weights model, through the Hugging Face router; paid from the account's credits
+    "Hugging Face": {"models": ["Amazon-FMR/Ergo"],
+                     "key_url": "https://huggingface.co/settings/tokens",
+                     "url": "https://router.huggingface.co/v1/chat/completions"},
 }
 # The instructions sent with every question. "Use only what the documents say" and "say so
 # instead of guessing" are the core of RAG: the answer comes from your files, not from what the
@@ -66,11 +70,13 @@ def ask(service, model, key, messages):
     return content.strip()
 
 
-# Turns the service's error code into what to do next: 401 means a wrong key, 429 the free
-# limit, 500 and above means the service itself is overloaded.
+# Turns the service's error code into what to do next: 401 means a wrong key, 402 no credits
+# left, 429 the free limit, 500 and above means the service itself is overloaded.
 def explain(service, status, body):
     if status in (401, 403) or "api key" in body.lower():
         return f"That {service} API key didn't work. Check it in the sidebar."
+    if status == 402:
+        return f"Your {service} account is out of credits. Add credits there, or switch to another service."
     if status == 429:
         return f"{service}'s free limit was reached. Wait a minute and try again, or switch to another service."
     if status >= 500:

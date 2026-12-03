@@ -92,7 +92,7 @@ st.markdown(
 )
 
 if not api_key:
-    st.info(f"Enter your {service} API key in the sidebar to start. Gemini and Groq give free keys. Mistral's API needs prepaid credits from January 1, 2027.")
+    st.info(f"Enter your {service} API key in the sidebar to start. Gemini and Groq give free keys. Mistral's API needs prepaid credits from January 1, 2027. Hugging Face runs Amazon's Ergo model and charges a fraction of a cent per question to your Hugging Face credits.")
     st.stop()
 if not uploads:
     st.info("Upload one or more files in the sidebar: Word, Excel, PowerPoint, PDF, emails and more.")
