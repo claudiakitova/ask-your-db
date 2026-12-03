@@ -6,9 +6,9 @@ import ai
 import readers
 import search
 
-st.set_page_config(page_title="Ask your data", page_icon="icon.png", layout="centered")
+st.set_page_config(page_title="Ask your data", page_icon="🛢️", layout="centered")
 
-BOT, USER = ":material/plagiarism:", ":material/person:"
+BOT, USER = "🛢️", ":material/person:"
 PASSAGES = 8  # passages per question: enough to combine a document, a sheet and a slide
 
 st.markdown(
@@ -70,8 +70,8 @@ def reset_chat():
 
 
 with st.sidebar:
-    st.markdown("### :material/plagiarism: Ask your data")
-    service = st.selectbox("AI service", list(ai.SERVICES), format_func=lambda s: "Amazon Ergo (via Hugging Face)" if s == "Hugging Face" else s)
+    st.markdown("### 🛢️ Ask your data")
+    service = st.selectbox("AI service", list(ai.SERVICES), format_func=lambda s: "Amazon Ergo" if s == "Hugging Face" else s)
     key_url = ai.SERVICES[service]["key_url"]
     api_key = st.text_input(
         f"{service} API key", type="password", key=f"key_{service}",
