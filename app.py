@@ -71,7 +71,7 @@ def reset_chat():
 
 with st.sidebar:
     st.markdown("### :material/plagiarism: Ask your data")
-    service = st.selectbox("AI service", list(ai.SERVICES))
+    service = st.selectbox("AI service", list(ai.SERVICES), format_func=lambda s: "Amazon Ergo (via Hugging Face)" if s == "Hugging Face" else s)
     key_url = ai.SERVICES[service]["key_url"]
     api_key = st.text_input(
         f"{service} API key", type="password", key=f"key_{service}",
