@@ -10,7 +10,8 @@ all three. This is the only step that sends anything over the internet."""
 
 import requests
 
-# The services and models offered in the sidebar. Each has a free key, and each takes requests
+# The services and models offered in the sidebar. Gemini and Groq have free keys (Mistral needs
+# prepaid credits from January 1, 2027), and each takes requests
 # at its own web address.
 SERVICES = {
     "Gemini": {"models": ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash-lite"],

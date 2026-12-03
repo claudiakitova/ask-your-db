@@ -75,9 +75,9 @@ with st.sidebar:
     key_url = ai.SERVICES[service]["key_url"]
     api_key = st.text_input(
         f"{service} API key", type="password", key=f"key_{service}",
-        help=f"Free at {key_url.split('//')[1]}. It stays in your browser session and isn't stored.",
+        help=f"Get one at {key_url.split('//')[1]}. It stays in your browser session and isn't stored.",
     )
-    st.caption(f"[Get a free key]({key_url})")
+    st.caption(f"[Get a key]({key_url})")
     uploads = st.file_uploader("Your files",  # no type list: readers.read explains any file it can't read
                                accept_multiple_files=True,
                                help="Documents, spreadsheets, slides, PDFs, emails, ebooks, web pages and zip files.")
@@ -92,7 +92,7 @@ st.markdown(
 )
 
 if not api_key:
-    st.info(f"Enter your {service} API key in the sidebar to start. Gemini, Mistral and Groq all give free keys.")
+    st.info(f"Enter your {service} API key in the sidebar to start. Gemini and Groq give free keys. Mistral's API needs prepaid credits from January 1, 2027.")
     st.stop()
 if not uploads:
     st.info("Upload one or more files in the sidebar: Word, Excel, PowerPoint, PDF, emails and more.")
