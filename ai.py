@@ -14,9 +14,7 @@ import requests
 # prepaid credits from January 1, 2027), and each takes requests
 # at its own web address.
 SERVICES = {
-    # Names from Google's model list (checked December 5, 2026); "latest" follows new releases.
-    "Gemini": {"models": ["gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.1-flash-lite",
-                          "gemini-2.5-flash"],
+    "Gemini": {"models": ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash-lite"],
                "key_url": "https://aistudio.google.com/apikey",
                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"},
     "Mistral": {"models": ["mistral-large-latest", "mistral-medium-latest", "mistral-small-latest"],
